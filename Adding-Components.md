@@ -87,13 +87,14 @@ media:
 ---
 ```
 Here there are two new paramters that diffrent from `insert_name_of_project.md`. ALL OTHER PARAMETERS SHOULD BE IDENTICAL TO `insert_name_of_project.md`
-- layout: set this to gallery
-- grid: true/false this controls the style of the gallery. Please see [Galleries](### Galleries)
-- media: an array of file paths to images you want to include
+- `layout`: set this to gallery
+- `grid`: true/false this controls the style of the gallery. Please see [Galleries](### Galleries)
+- `media`: an array of file paths to images you want to include
 
 Your gallery page on the website will be found at `/insert-project-link/media`
 
 - Next go to `insert_name_of_project-updates.md` and add the following text at the top of the file:
+```
 ---
 layout: post_feed
 permalink: /insert-project-link
@@ -101,7 +102,8 @@ title: Name of Project
 category: project-categories
 enable_nav: true
 ---
-Fill in permalink, title, and category with the same values used in the respective variables for `insert_name_of_project.md` and `insert_name_of_project-media.md`. Keep layout as post_feed. 
+```
+Fill in `permalink`, `title`, and `category` with the same values used in the respective variables for `insert_name_of_project.md` and `insert_name_of_project-media.md`. Keep layout as post_feed. 
 
 Your post feed page on the website will be found at `/insert-project-link/project-updates`
 
@@ -109,10 +111,32 @@ Your post feed page on the website will be found at `/insert-project-link/projec
 - Add your bib file for your project to `_bibliography/onboarding_papers`
 - In `onboarding_papers.md`, add the following to the front matter's paper list:
 
+```
 ---
 - bib_file: name_of_bib_file
   name: Project Name
   url: /insert-project-link
 ---
+```
+`url` MUST be the same as permalink on your project
 
-url MUST be the same as permalink on your project
+## Project Navigation Bar
+ONLY USED FOR PROJECT LAYOUTS. MUST NOT BE USED IN MARKDOWN FILES.
+
+Creates the nav bar for project pages, namely the main project make, the project's update page, and the project's gallery page.
+
+Params:
+- `title`: Name of main page
+- `url`: the url of the project. There are two ways to get this information
+    - {% assign project_url = page.permalink | append: "/" %} if on main project page
+    - url=page.dir this will select everything between the domain name and the file page in url
+- `enable_nav`: true or false, some projects don't have a navbar
+
+Format:
+```
+{% include project_navigation.html 
+    title="INSERT TITLE"
+    url=project_url 
+    enable_nav=true or false 
+%}
+```
