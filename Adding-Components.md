@@ -64,3 +64,55 @@ enable_nav: false
 Where `permalink` is the same value as link in projects.md, `title` is whatever you want to call the project, `category` is the tag representing your project (note: this should be the category used in future news posts associated with the project)
 
 Set `enable_nav` to `false` for now and you have the minimum needed to start creating your project
+
+## OPTIONAL: Add a gallery and project post feed
+Some projects have the added feature of including a news feed containing posts about that project and a gallery to show up some important photos from diffrent events in the project. To add these pages do the following:
+
+- Set enable_nav to true in your project.md file
+- Add two new files: `insert_name_of_project-media.md` and `insert_name_of_project-updates.md`
+- In `insert_name_of_project-media.md` add the following:
+```
+---
+layout: gallery
+permalink: /insert-project-link
+title: Name of Project
+category: project-categories
+enable_nav: true
+grid: true
+media: 
+ - assets/project-photo-1.png
+ - assets/project-photo-2.png
+ - assets/project-photo-3.png
+ - ...
+---
+```
+Here there are two new paramters that diffrent from `insert_name_of_project.md`. ALL OTHER PARAMETERS SHOULD BE IDENTICAL TO `insert_name_of_project.md`
+- layout: set this to gallery
+- grid: true/false this controls the style of the gallery. Please see [Galleries](### Galleries)
+- media: an array of file paths to images you want to include
+
+Your gallery page on the website will be found at `/insert-project-link/media`
+
+- Next go to `insert_name_of_project-updates.md` and add the following text at the top of the file:
+---
+layout: post_feed
+permalink: /insert-project-link
+title: Name of Project
+category: project-categories
+enable_nav: true
+---
+Fill in permalink, title, and category with the same values used in the respective variables for `insert_name_of_project.md` and `insert_name_of_project-media.md`. Keep layout as post_feed. 
+
+Your post feed page on the website will be found at `/insert-project-link/project-updates`
+
+## OPTIONAL: Add onboarding papers
+- Add your bib file for your project to `_bibliography/onboarding_papers`
+- In `onboarding_papers.md`, add the following to the front matter's paper list:
+
+---
+- bib_file: name_of_bib_file
+  name: Project Name
+  url: /insert-project-link
+---
+
+url MUST be the same as permalink on your project
