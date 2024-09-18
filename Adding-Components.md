@@ -180,7 +180,7 @@ Add the contents of your blog post after this preable, using the appropriate com
 Commit this and any included images to a new branch (we recommend using the same format as the blob post file name).  Request a review from one of the website admins and enable auto merge.
 
 # Updating Open Opportunities
-1. Open [_data/opportunities.yml](_data/opportunities.yml)
+1. Open [_data/opportunities.yml](../blob/main/_data/opportunities.yml)
 2. Entries must have the following structure:
 ```
 - project: {project_name}
