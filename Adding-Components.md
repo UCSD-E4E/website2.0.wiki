@@ -41,3 +41,26 @@
 ```
 3. Commit the updated `.yml` file and push.
 
+# Project Pages
+To make a section for a project, one must do the following:
+- In `projects/projects.md` add a new json object to the blurbs array. This looks like:
+```
+ - photo: "assets/projects-new_project-photo.png"
+   text: "Description of project"
+   project_name: "Name of Project"
+   link: "/insert-project-link"
+```
+Where `photo` is the filepath to the project's blurb photo, `text` is a short description of the project, the `project_name` is the name of the project, and `link` is the path in the url the project will live
+- Create a new markdown file called `insert_name_of_project.md`. At the top add the following head:
+```
+---
+layout: project
+permalink: /insert-project-link
+title: Name of Project
+category: project-categories
+enable_nav: false
+---
+```
+Where `permalink` is the same value as link in projects.md, `title` is whatever you want to call the project, `category` is the tag representing your project (note: this should be the category used in future news posts associated with the project)
+
+Set `enable_nav` to `false` for now and you have the minimum needed to start creating your project
