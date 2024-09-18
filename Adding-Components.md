@@ -1,5 +1,5 @@
 # Adding Publications
-1. Open [_bibliography/publications.bib](_bibliography/publications.bib) in [JabRef](https://www.jabref.org/).
+1. Open [_bibliography/publications.bib](../blob/main/_bibliography/publications.bib) in [JabRef](https://www.jabref.org/).
 2. Add the new publication using the correct classification
     1. Books should use `@Book`
     2. PhD theses should `@PhdThesis` with `type` set to `PhD Thesis`
@@ -15,7 +15,7 @@
 3. Commit the updated `.bib` file and push to `main`
 
 # Adding Expeditions
-1. Open [_data/expeditions.yml](_data/expeditions.yml) in VS Code.
+1. Open [_data/expeditions.yml](../blob/main/_data/expeditions.yml) in VS Code.
 2. At the end of the file, add the following:
 ```
 - project: {project_name}
